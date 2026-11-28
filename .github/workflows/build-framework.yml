@@ -1,16 +1,9 @@
 name: Build Framework DEX
 
-# Build framework DEX từ private source repo (hzzmonetvn/KaoriosToolbox-Frameowrk)
-# được checkout vào thư mục src/ thông qua secret PRIVATE_REPO_TOKEN.
+# Build framework DEX trực tiếp từ thư mục src/ trong repo này.
 
 on:
   workflow_dispatch:
-    inputs:
-      source_ref:
-        description: "Private source branch, tag, or commit SHA"
-        type: string
-        required: false
-        default: "hzzmonetvn/anthias"
 
 permissions:
   contents: read
@@ -35,24 +28,20 @@ jobs:
         working-directory: src
 
     steps:
-      - name: Checkout private source repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: hzzmonetvn/KaoriosToolbox-Frameowrk
-          ref: ${{ inputs.source_ref || 'hzzmonetvn/anthias' }}
-          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
-          path: src
           fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Java 21 for Gradle
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle without private build caching
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@4733eaac7c1b0da527e4206b7671e0061de1ce37 # v6
         with:
           cache-disabled: true
 
@@ -205,7 +194,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload framework artifacts to GitHub Actions
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v4
         with:
           name: framework-dex
           path: |
